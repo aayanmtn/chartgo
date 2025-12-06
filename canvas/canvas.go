@@ -171,3 +171,37 @@ func abs(x int) int {
         }
         return x
 }
+
+func (c *Canvas) DrawCircle(cx, cy, radius int) {
+        x := radius
+        y := 0
+        err := 0
+
+        for x >= y {
+                c.Set(cx+x, cy+y)
+                c.Set(cx+y, cy+x)
+                c.Set(cx-y, cy+x)
+                c.Set(cx-x, cy+y)
+                c.Set(cx-x, cy-y)
+                c.Set(cx-y, cy-x)
+                c.Set(cx+y, cy-x)
+                c.Set(cx+x, cy-y)
+
+                y++
+                err += 1 + 2*y
+                if 2*(err-x)+1 > 0 {
+                        x--
+                        err += 1 - 2*x
+                }
+        }
+}
+
+func (c *Canvas) FillCircle(cx, cy, radius int) {
+        for dy := -radius; dy <= radius; dy++ {
+                for dx := -radius; dx <= radius; dx++ {
+                        if dx*dx+dy*dy <= radius*radius {
+                                c.Set(cx+dx, cy+dy)
+                        }
+                }
+        }
+}
