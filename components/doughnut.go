@@ -102,7 +102,7 @@ func (d *DoughnutChart) View() string {
         innerRadius := outerRadius * 0.5
 
         startAngle := -math.Pi / 2
-        for _, v := range d.data {
+        for i, v := range d.data {
                 proportion := v / total
                 endAngle := startAngle + proportion*2*math.Pi
 
@@ -110,13 +110,13 @@ func (d *DoughnutChart) View() string {
                         for r := innerRadius; r <= outerRadius; r += 0.5 {
                                 px := int(math.Round(centerX + r*math.Cos(angle)))
                                 py := int(math.Round(centerY + r*math.Sin(angle)))
-                                c.Set(px, py)
+                                c.SetWithColor(px, py, i)
                         }
                 }
                 startAngle = endAngle
         }
 
-        chartContent := styles.LineStyle.Render(c.Render())
+        chartContent := c.RenderWithColors()
 
         var legendLines []string
         for i, v := range d.data {

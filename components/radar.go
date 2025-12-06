@@ -133,18 +133,18 @@ func (r *RadarChart) View() string {
 
         for i := 0; i < n; i++ {
                 next := (i + 1) % n
-                c.DrawLine(points[i][0], points[i][1], points[next][0], points[next][1])
+                c.DrawLineWithColor(points[i][0], points[i][1], points[next][0], points[next][1], i)
         }
 
-        for _, pt := range points {
-                c.FillCircle(pt[0], pt[1], 1)
+        for i, pt := range points {
+                c.FillCircleWithColor(pt[0], pt[1], 1, i)
         }
 
-        chartContent := r.style.Render(c.Render())
+        chartContent := c.RenderWithColors()
 
         var legendLines []string
         for i := 0; i < n && i < len(r.labels); i++ {
-                legendLine := r.style.Render("●") + " " + r.labels[i]
+                legendLine := styles.BarStyleAt(i).Render("●") + " " + r.labels[i]
                 legendLines = append(legendLines, r.labelStyle().Render(legendLine))
         }
         legend := strings.Join(legendLines, "\n")

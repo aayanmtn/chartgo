@@ -111,16 +111,16 @@ func (p *PolarAreaChart) View() string {
                         for r := 0.0; r <= segmentRadius; r += 0.5 {
                                 px := int(math.Round(centerX + r*math.Cos(angle)))
                                 py := int(math.Round(centerY + r*math.Sin(angle)))
-                                c.Set(px, py)
+                                c.SetWithColor(px, py, i)
                         }
                 }
 
                 edgeX := int(math.Round(centerX + segmentRadius*math.Cos(segmentEndAngle)))
                 edgeY := int(math.Round(centerY + segmentRadius*math.Sin(segmentEndAngle)))
-                c.DrawLine(int(centerX), int(centerY), edgeX, edgeY)
+                c.DrawLineWithColor(int(centerX), int(centerY), edgeX, edgeY, i)
         }
 
-        chartContent := styles.LineStyle.Render(c.Render())
+        chartContent := c.RenderWithColors()
 
         total := utils.Sum(p.data)
         var legendLines []string
