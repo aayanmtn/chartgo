@@ -121,6 +121,91 @@ chart := components.NewPieChart(data, labels).
 fmt.Println(chart.View())
 ```
 
+### Scatter Chart
+
+Plot individual data points using Braille rendering.
+
+```go
+data := []components.Point{
+    {X: 1, Y: 2}, {X: 2, Y: 4}, {X: 3, Y: 3},
+    {X: 4, Y: 5}, {X: 5, Y: 4}, {X: 6, Y: 6},
+}
+
+chart := components.NewScatterChart(data).
+    SetWidth(30).
+    SetHeight(10).
+    SetTitle("Data Points")
+
+fmt.Println(chart.View())
+```
+
+### Bubble Chart
+
+Scatter plot with variable-sized circles representing a third dimension.
+
+```go
+data := []components.BubblePoint{
+    {X: 1, Y: 3, Size: 10}, {X: 3, Y: 5, Size: 20},
+    {X: 5, Y: 2, Size: 15}, {X: 7, Y: 6, Size: 25},
+}
+
+chart := components.NewBubbleChart(data).
+    SetWidth(30).
+    SetHeight(10).
+    SetMaxRadius(6).
+    SetTitle("Bubble Plot")
+
+fmt.Println(chart.View())
+```
+
+### Radar Chart
+
+Spider/web chart for multi-dimensional data comparison.
+
+```go
+data := []float64{85, 70, 90, 60, 75}
+labels := []string{"Speed", "Power", "Range", "Armor", "Magic"}
+
+chart := components.NewRadarChart(data, labels).
+    SetWidth(20).
+    SetHeight(10).
+    SetTitle("Character Stats")
+
+fmt.Println(chart.View())
+```
+
+### Doughnut Chart
+
+Circular chart with a hollow center, similar to pie chart.
+
+```go
+data := []float64{40, 30, 20, 10}
+labels := []string{"React", "Vue", "Angular", "Svelte"}
+
+chart := components.NewDoughnutChart(data, labels).
+    SetWidth(20).
+    SetHeight(10).
+    SetTitle("Framework Usage")
+
+fmt.Println(chart.View())
+```
+
+### Polar Area Chart
+
+Radial chart where segments have equal angles but varying radii.
+
+```go
+data := []float64{50, 75, 60, 90, 45}
+labels := []string{"Jan", "Feb", "Mar", "Apr", "May"}
+
+chart := components.NewPolarAreaChart(data, labels).
+    SetWidth(20).
+    SetHeight(10).
+    SetTitle("Monthly Sales")
+
+fmt.Println(chart.View())
+```
+
 ## Bubble Tea Integration
 
 All components implement the `tea.Model` interface for seamless integration with Bubble Tea applications:
@@ -189,17 +274,22 @@ All chart components support method chaining:
 ```
 chartgo/
 ├── canvas/          # Braille rendering engine
-│   └── canvas.go    # 2x4 pixel grid with Bresenham's algorithm
+│   └── canvas.go    # 2x4 pixel grid with Bresenham's algorithm, circle drawing
 ├── components/      # Chart components
 │   ├── kpi.go       # KPI Card
 │   ├── linechart.go # Line Chart
 │   ├── barchart.go  # Bar Chart
 │   ├── funnel.go    # Funnel Chart
-│   └── piechart.go  # Pie Chart
+│   ├── piechart.go  # Pie Chart
+│   ├── scatter.go   # Scatter Chart
+│   ├── bubble.go    # Bubble Chart
+│   ├── radar.go     # Radar/Spider Chart
+│   ├── doughnut.go  # Doughnut Chart
+│   └── polararea.go # Polar Area Chart
 ├── styles/          # Shared Lip Gloss themes
 │   └── theme.go     # Cyberpunk color palette
 ├── utils/           # Math utilities
-│   └── math.go      # Min, Max, Scale, etc.
+│   └── math.go      # Min, Max, Scale, polar utilities
 └── examples/        # Demo applications
     └── main.go      # Interactive dashboard
 ```

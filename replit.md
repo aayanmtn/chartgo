@@ -24,6 +24,11 @@ chartgo/
 - **Bar Chart**: Block character horizontal bars
 - **Funnel Chart**: Centered bars for conversions
 - **Pie Chart**: Stacked bar with legend
+- **Scatter Chart**: Braille dot plotting for X/Y data points
+- **Bubble Chart**: Variable-sized circles on X/Y grid
+- **Radar Chart**: Spider/web chart for multi-dimensional data
+- **Doughnut Chart**: Circular chart with hollow center
+- **Polar Area Chart**: Radial segments with varying radius
 
 ## Running
 
